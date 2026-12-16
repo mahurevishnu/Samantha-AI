@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17131d"><meta name="description" content="Samantha AI Ultimate — Hybrid personal AI assistant">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css">
+<title>Samantha AI Ultimate</title>
+</head>
+<body><main class="shell">
+<header><div class="brandmark">✦</div><div><h1>SAMANTHA</h1><p>ULTIMATE v2.0 · Hybrid Personal AI</p></div><button id="settingsBtn" class="iconbtn" aria-label="Settings">⚙</button></header>
+<div class="statusline"><span id="connection">● Connection check</span><span id="brain">Hybrid Brain · v2.0</span></div>
+<section class="hero"><div class="orb">✦</div><h2>नमस्ते, मैं Samantha हूँ।</h2><p>योजना, बातचीत, याददाश्त और फ़ाइल विश्लेषण — एक जगह।</p></section>
+<section class="toolbar">
+<button id="memoryBtn" class="toolbtn">🧠 Memory</button>
+<button id="planMode" class="toolbtn" aria-pressed="false">🗺️ Plan mode: Off</button>
+<button id="exportBtn" class="toolbtn">⬇ Export chat</button>
+<label class="toolbtn uploadbtn">📎 File / Image<input id="attachment" type="file" accept=".txt,.md,.csv,.json,.html,.log,image/png,image/jpeg,image/webp" hidden></label>
+</section>
+<div id="attachmentInfo" class="attachment-info" hidden></div>
+<section id="messages" class="messages" aria-live="polite"></section>
+<form id="composer" class="composer"><button type="button" id="mic" class="secondary" title="Voice input">🎙</button><button type="button" id="stopVoice" class="secondary" title="Stop voice">■</button><textarea id="prompt" rows="1" placeholder="Samantha से कुछ पूछिए…" required></textarea><button type="submit" id="send">भेजें</button></form>
+<div class="quick"><button data-prompt="आज की तारीख और समय बताओ।">समय</button><button data-prompt="मेरी क्षमताएँ और सीमाएँ बताओ।">Capabilities</button><button data-prompt="इस काम की चरणबद्ध योजना बनाओ: ">योजना बनाएँ</button><button id="clear" class="secondary">चैट साफ़ करें</button></div>
+<footer>v2.0 foundation · Cloud AI के लिए provider keys और permissions ज़रूरी हैं। Offline mode अभी rule-based fallback है, local LLM नहीं।</footer>
+</main>
+
+<dialog id="settingsDialog"><form method="dialog" class="settings"><div class="settingshead"><h2>सेटिंग</h2><button class="iconbtn">✕</button></div>
+<label>AI मोड<select id="mode"><option value="hybrid">Hybrid — Online प्राथमिक</option><option value="online">Online only</option><option value="offline">Offline fallback only</option></select></label>
+<label>AI Provider<select id="provider"><option value="openai">OpenAI-compatible API</option><option value="gemini">Google Gemini API</option></select></label>
+<label>Access code<input id="accessCode" type="password" autocomplete="off" placeholder="Cloudflare access code"></label>
+<p class="hint">API keys केवल Cloudflare server-side Secrets में रखें। Access code को सार्वजनिक न करें।</p>
+<label class="check"><input type="checkbox" id="voiceEnabled" checked> जवाब आवाज़ में सुनाएँ</label>
+<label>बोलने की आवाज़<select id="voiceSelect"><option value="">डिफ़ॉल्ट आवाज़</option></select></label>
+<label>भाषा<select id="language"><option value="hi-IN">हिंदी</option><option value="en-IN">English (India)</option></select></label>
+<button id="saveSettings" type="button">सेटिंग सेव करें</button>
+</form></dialog>
+
+<dialog id="memoryDialog"><section class="settings"><div class="settingshead"><h2>🧠 Samantha Memory</h2><button id="closeMemory" class="iconbtn">✕</button></div>
+<p class="hint">यह memory अभी इसी browser/device में local रूप से रखी जाती है। इसे cloud या दूसरे device पर sync नहीं किया जाता। Password या अत्यंत निजी जानकारी यहाँ न रखें।</p>
+<label>नई याद / निर्देश<textarea id="memoryInput" rows="3" placeholder="उदाहरण: मुझे जवाब हिंदी में और छोटे चरणों में चाहिए।"></textarea></label>
+<button id="addMemory">Memory सेव करें</button><div id="memoryList" class="memory-list"></div>
+<button id="clearMemory" class="danger">सारी local memory मिटाएँ</button></section></dialog>
+
+<script type="module" src="/app.js"></script>
+</body></html>

@@ -1,0 +1,10 @@
+{
+  "name": "Samantha AI Ultimate",
+  "short_name": "Samantha",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#17131d",
+  "theme_color": "#17131d",
+  "lang": "hi"
+}
