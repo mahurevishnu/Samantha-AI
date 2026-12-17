@@ -1,0 +1,113 @@
+
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#17131d">
+  <meta name="description" content="Samantha AI Hybrid Personal Assistant">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/style.css">
+  <title>Samantha AI Ultimate</title>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="brandmark">✦</div>
+      <div>
+        <h1>SAMANTHA</h1>
+        <p>ULTIMATE v2.0 · Hybrid Personal AI</p>
+      </div>
+      <button id="settingsBtn" class="iconbtn">⚙</button>
+    </header>
+
+    <div class="statusline">
+      <span id="connection">● Connection check</span>
+      <span id="brain">Hybrid Brain · v2.0</span>
+    </div>
+
+    <section class="hero">
+      <div class="orb">✦</div>
+      <h2>नमस्ते, मैं Samantha हूँ।</h2>
+      <p>योजना, बातचीत और याददाश्त — एक जगह।</p>
+    </section>
+
+    <section class="toolbar">
+      <button id="memoryBtn" class="toolbtn">🧠 Memory</button>
+      <button id="planMode" class="toolbtn">🗺️ Plan mode: Off</button>
+      <button id="exportBtn" class="toolbtn">⬇ Export chat</button>
+      <label class="toolbtn uploadbtn">
+        📎 File / Image
+        <input id="attachment" type="file" hidden>
+      </label>
+    </section>
+
+    <div id="attachmentInfo" hidden></div>
+    <section id="messages" class="messages"></section>
+
+    <form id="composer" class="composer">
+      <button type="button" id="mic">🎙</button>
+      <button type="button" id="stopVoice">■</button>
+      <textarea id="prompt" placeholder="Samantha से कुछ पूछिए…" required></textarea>
+      <button type="submit" id="send">भेजें</button>
+    </form>
+
+    <div class="quick">
+      <button data-prompt="आज की तारीख बताओ।">समय</button>
+      <button data-prompt="मेरी क्षमताएँ बताओ।">Capabilities</button>
+      <button data-prompt="इस काम की योजना बनाओ: ">योजना बनाएँ</button>
+      <button id="clear">चैट साफ़ करें</button>
+    </div>
+    <footer>Samantha AI Ultimate v2.0</footer>
+  </main>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="settings">
+      <h2>सेटिंग</h2>
+      <label>AI मोड
+        <select id="mode">
+          <option value="hybrid">Hybrid</option>
+          <option value="online">Online only</option>
+          <option value="offline">Offline fallback</option>
+        </select>
+      </label>
+      <label>AI Provider
+        <select id="provider">
+          <option value="openai">OpenAI-compatible</option>
+          <option value="gemini">Google Gemini</option>
+        </select>
+      </label>
+      <label>Access code
+        <input id="accessCode" type="password">
+      </label>
+      <label class="check">
+        <input type="checkbox" id="voiceEnabled" checked>
+        जवाब आवाज़ में सुनाएँ
+      </label>
+      <label>आवाज़
+        <select id="voiceSelect"></select>
+      </label>
+      <label>भाषा
+        <select id="language">
+          <option value="hi-IN">हिंदी</option>
+          <option value="en-IN">English</option>
+        </select>
+      </label>
+      <button id="saveSettings" type="button">सेटिंग सेव करें</button>
+    </form>
+  </dialog>
+
+  <dialog id="memoryDialog">
+    <section class="settings">
+      <h2>Samantha Memory</h2>
+      <button id="closeMemory">बंद करें</button>
+      <textarea id="memoryInput" placeholder="नई याद लिखें"></textarea>
+      <button id="addMemory">Memory सेव करें</button>
+      <div id="memoryList"></div>
+      <button id="clearMemory">Memory मिटाएँ</button>
+    </section>
+  </dialog>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
